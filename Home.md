@@ -33,6 +33,8 @@ $\mathsf{I}=\mathsf{N}\setminus\mathsf{B} =\\{i\in\mathsf{N}:d_{i} < x_{i} < u_{
 
 Using $N+1$ to $N+J$ to number the inequality constraints. When the inequality constraint is not active, it is represented by the state `OE`; when it is active, it is represented by the state `EO`.
 
+**Remark**:  make sure that `J > 0 || any(isfinite.(d)) || any(isfinite.(u))`. Otherwise, for QP, there is a known closed-form solution, and for LP, the solution is unbounded.
+
 # Examples
 
 ## A Quick Example
