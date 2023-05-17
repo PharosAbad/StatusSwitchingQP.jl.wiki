@@ -17,6 +17,8 @@ Status `~/.julia/environments/v1.9/Project.toml`
 
 ```
 
+Remark: OSQP was running in single thread (I do not know how to run it in multi-thread), Clarabel and SSQP are in 6 threads.
+
 # Summary
 
 SSQP are the best for speed and accuracy. for other comments, see the [Summary](https://github.com/PharosAbad/LightenQP.jl/wiki/Speed-and-Accuracy#summary)
