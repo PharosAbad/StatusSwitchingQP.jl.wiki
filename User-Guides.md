@@ -115,15 +115,14 @@ b = [0.0]
 Q = QP(V; q=q, d=d, u=u, A=A, b=b)
 
 QM = StatusSwitchingQP.QP2MOI(Q)
-x = MOI.get(QM, MOI.ListOfVariableIndices())
 print(QM)
 
 opt = StatusSwitchingQP.Optimizer()
 MOI.copy_to(opt, QM)
 MOI.optimize!(opt)
 
-xo = MOI.get(opt, MOI.VariablePrimal(), x)
-display(xo)
+x = MOI.get(opt, MOI.VariablePrimal())
+display(x)
 
 ```
 
