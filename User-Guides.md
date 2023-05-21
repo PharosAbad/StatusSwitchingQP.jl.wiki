@@ -1,4 +1,4 @@
-[StatusSwitchingQP.jl](https://github.com/PharosAbad/StatusSwitchingQP.jl) computes the solutions to the following Quadratic Programming problem natively by closed-form formulas
+[StatusSwitchingQP.jl](https://github.com/PharosAbad/StatusSwitchingQP.jl) computes the solutions to the following Quadratic Programming problem (`SSQP`) natively by closed-form formulas
 
 $$
 \begin{array}
@@ -11,7 +11,7 @@ s.t. & \mathbf{Ax}=\mathbf{b}\in\mathbb{R}^{M}\\
 \end{array}
 $$
 
-and computes the following Linear Programming problem
+and computes the following Linear Programming problem (``SSLP``)
 
 $$
 \begin{array}
@@ -43,7 +43,8 @@ We will show how to solve an example QP problem both natively and also by using 
     Q = QP(V; q=q, d=d, u=u, A=A, b=b)
     display(Q)
 
-    ts = @elapsed res = solveQP(Q)
+    # for LP: SimplexLP using simplex method
+    ts = @elapsed res = solveQP(Q)   
     println("solveQP:  ", ts, "  seconds")
     display(res)
 
@@ -144,3 +145,72 @@ VariableIndex-in-Interval{Float64}
  0.42857142857142866
  0.21428571428571436
 ```
+
+
+# Define the model
+
+## QP model
+Object
+
+```Julia
+QP(V; q=q, u=u, d=d, G=G, g=g, A=A, b=b)
+```
+defines the standard `SSQP` model. Note that
+
+```Julia
+QP(V)
+```
+using the default values: `q = 0, u = +∞, d = 0, G = [], g = [], A = ones(1,N), b = [1]`:
+
+$$
+\begin{array}
+[c]{cl}
+\min & \frac{1}{2}\mathbf{x}^{\prime}\mathbf{Vx}\\
+s.t. & \mathbf{1^{\prime}x}=\mathbf{b}\in\mathbb{R}^{M}\\
+& \mathbf{x}\geq 0\in\mathbb{R}^{N}
+\end{array}
+$$
+
+furthermore
+
+*  `QP(P::QP, q, L)`  :  replace the `q'z` term in the objective function by `-L * q`
+*  `QP(P::QP, mu, q)` :  add `q'z=mu` to the last row of `Az=b`, and remove `q'z` in the objective function
+
+## LP  model
+
+Object
+
+```Julia
+LP(c, A, b; G=G, g=g, d=d, u=u)
+```
+defines the standard `SSLP` model. The default `LP(c, A, b)` takes  `G = [], g = [], d = 0, u = +∞`
+
+Remark: The `solveLP` using status switching method is slower than `SimplexLP`
+
+## Model Information
+
+the field `mc` recorded the construction information of the model
+
+```
+1	    OK
+0	    infeasible	"infeasible: Ax=b"
+-1 	    numerical errors
+-10	    "redundant rows in Ax=b"
+-20	    "no inequalities and bounds"
+-30	    "downside bound == upper bound detected"
+-70	    "variance matrix is not positive-semidefinite"
+```
+
+
+# Settings
+
+The fields of struct Settings are (for Float64)
+
+```
+            maxIter::Int    #7777
+            tol::T          #2^-26 ≈ 1.5e-8  general scalar
+            tolG::T         #2^-33 for Greeks (beta and gamma)
+            pivot::Symbol   #pivot for purging redundant rows (Gauss-Jordan elimination) {:column, :row}
+            rule::Symbol    #rule for Simplex {:Dantzig, :maxImprovement}
+```
+
