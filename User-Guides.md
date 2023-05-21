@@ -58,6 +58,7 @@ solveQP:  5.3481e-5  seconds
 ([0.42857142857142866, 0.21428571428571436], Status[IN, IN], 2)
 ```
 
+
 ## Using JuMP
 
 To use StatusSwitchingQP with JuMP, use `StatusSwitchingQP.Optimizer`:
@@ -166,7 +167,7 @@ $$
 \begin{array}
 [c]{cl}
 \min & \frac{1}{2}\mathbf{x}^{\prime}\mathbf{Vx}\\
-s.t. & \mathbf{1^{\prime}x}=\mathbf{b}\in\mathbb{R}^{M}\\
+s.t. & \mathbf{1^{\prime}x}=1\\
 & \mathbf{x}\geq 0\in\mathbb{R}^{N}
 \end{array}
 $$
@@ -200,7 +201,7 @@ the field `mc` recorded the construction information of the model
 -30	    "downside bound == upper bound detected"
 -70	    "variance matrix is not positive-semidefinite"
 ```
-
+If `mc<0`, `solveLP`, `solveLP` and `SimplexLP` returns status indicates "numerical errors". However, for MOI and JuMP, some presolves are done.
 
 # Settings
 
