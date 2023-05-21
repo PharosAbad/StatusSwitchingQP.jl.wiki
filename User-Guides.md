@@ -206,11 +206,13 @@ the field `mc` recorded the construction information of the model
 
 The fields of struct Settings are (for Float64)
 
-```
-            maxIter::Int    #7777
-            tol::T          #2^-26 ≈ 1.5e-8  general scalar
-            tolG::T         #2^-33 for Greeks (beta and gamma)
-            pivot::Symbol   #pivot for purging redundant rows (Gauss-Jordan elimination) {:column, :row}
-            rule::Symbol    #rule for Simplex {:Dantzig, :maxImprovement}
+```Julia
+struct Settings{T<:AbstractFloat}
+    maxIter::Int    #7777
+    tol::T          #2^-26 ≈ 1.5e-8  general scalar
+    tolG::T         #2^-33 ≈ 1.2e-10 for Greeks (beta and gamma)
+    pivot::Symbol   #pivot for purging redundant rows (Gauss-Jordan elimination) {:column, :row}
+    rule::Symbol    #rule for Simplex {:Dantzig, :maxImprovement}
+end
 ```
 
