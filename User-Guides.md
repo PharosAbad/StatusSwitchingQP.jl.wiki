@@ -194,9 +194,6 @@ the field `mc` recorded the construction information of the model
 
 ```
 1	    OK
-0	    infeasible	"infeasible: Ax=b"
--1 	    numerical errors
--10	    "redundant rows in Ax=b"
 -20	    "no inequalities and bounds"
 -30	    "downside bound == upper bound detected"
 -70	    "variance matrix is not positive-semidefinite"
