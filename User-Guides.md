@@ -95,10 +95,9 @@ The StatusSwitchingQP optimizer supports the following constraints and attribute
 * supported constraint types:
   * MOI.ScalarAffineFunction{Float64} in MOI.EqualTo{Float64}
   * MOI.ScalarAffineFunction{Float64} in MOI.GreaterThan{Float64}
-  * MOI.ScalarAffineFunction{Float64} in MOI.Interval{Float64}
   * MOI.ScalarAffineFunction{Float64} in MOI.LessThan{Float64}
-  * MOI.VariableIndex in MOI.GreaterThan{Float64}
   * MOI.VariableIndex in MOI.Interval{Float64}
+  * MOI.VariableIndex in MOI.GreaterThan{Float64}
   * MOI.VariableIndex in MOI.LessThan{Float64}
 
 we have `QP2MOI` and `MOI2QP` to convert the model representations.
