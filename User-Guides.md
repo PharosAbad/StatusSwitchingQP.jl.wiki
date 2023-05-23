@@ -173,8 +173,8 @@ $$
 
 furthermore
 
-*  `QP(P::QP, q, L)`  :  replace the `q'z` term in the objective function by `-L * q`
-*  `QP(P::QP, mu, c)` :  add `c'z=mu` to the last row of `Az=b`, and remove `q'z` in the objective function
+*  `QP(P::QP, q, L)`  :  replace the `q'x` term in the objective function by `-L * q`
+*  `QP(P::QP, mu, c)` :  add `c'x=mu` to the last row of `Ax=b`, and remove `q'x` in the objective function
 
 ## LP  model
 
